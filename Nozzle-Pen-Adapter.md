@@ -4,7 +4,7 @@
 printed "dummy nozzle" that holds a BIC Round Stic M refill. The ballpoint sits where the
 nozzle tip was, and the ink tube runs up the hotend like filament does.
 
-Status: **direct mount found by fit test (2026-12-10).** The printed collet (rev A, below)
+Status: **direct mount works: probe test passed on mk4-3 (2026-12-10).** The printed collet (rev A, below)
 is now the fallback. No probe or writing test yet.
 
 ## Preferred: direct mount, no adapter
@@ -34,7 +34,21 @@ preheat from the LCD or PrusaLink, and do not send `M104` or `M109`.
 5. Expected ball position: about **33 mm below the heater block bottom** (13.0 mm nose +
    19.7 mm shoulder-to-ball). Measure it.
 
-### Pen-as-probe test (next)
+### Pen-as-probe test: first result (2026-12-10, printer mk4-3, firmware 8.0.3)
+
+**Passed.** With the refill in the heatsink clamp: `G28` homed with the pen on the bare
+sheet, then four `G30 X125 Y105` probes on paper ran with **no errors**, and the refill
+**did not move** in the clamp. The probe classifier accepts the rigid refill.
+PrusaLink does not show the `G30` Z values, so repeatability is not measured yet.
+Measure it later over a serial console (USB) or with a dial gauge.
+
+Safety notes from this test:
+- The MK4 firmware lifts only `Z_HOMING_HEIGHT` = 4 mm before it homes X and Y. Raise Z to
+  20 mm or more before a pen job, so the pen cannot hit the sheet magnets.
+- plume G-code travels at Z 15 for every move longer than 6 mm, and keeps magnets out of
+  the writing area.
+
+### Pen-as-probe test procedure
 
 Do this with no paper on the sheet, and keep a hand near the power switch.
 
