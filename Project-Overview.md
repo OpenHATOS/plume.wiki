@@ -45,6 +45,8 @@ splits on how feasible that is:
 - **No published Nextruder plotter uses the pen as the probe** (checked on Printables, 2026-12-10). The CORE One plotters fit a spacer during homing, and ramity warns that probing with the pen fitted can damage the printer. The pen-as-probe test is new ground: start with low-risk steps (single `G30` at slow speed, a rigid or hard-stopped pen, hand on the power switch).
 - **Fallback used by existing community mounts:** home without the pen, pause (`M0`), insert the pen at a known Z, then write. The trigger forces are fixed in the firmware.
 
+**Alternative under study: [[Nozzle-Pen-Adapter]].** Replace the nozzle with a printed adapter that holds a BIC Round Stic refill at the nozzle position. This gives no XY offset and a rigid probe path, so the pen-as-probe question gets much simpler. It needs caliper measurements of the refill first.
+
 **Proposed holder for the first test** (combines both pages): a holder that can be **locked rigid** for homing and probing, with a **stiff flexure** (about 20–40 g/mm, 2–3 mm travel, with a hard end stop) for writing. Fit it to the two M3 hotend-fan screws. Run the rigid-pen probe experiment first. The holder design depends on the result.
 
 ## Roadmap
