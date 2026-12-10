@@ -42,6 +42,7 @@ splits on how feasible that is:
 - **Rigid pen, homing (G28):** likely works. Homing triggers at about 40 g with no extra checks. The pen must be the lowest point of the head, and it must land on the sheet at the homing points.
 - **Rigid pen, mesh or point probing (`G29 P1`, `G30`):** triggers at about 125 g. Afterwards the firmware checks the force curve with a classifier tuned for a rigid nozzle. A rigid pen should pass; a ballpoint or gel pen tip should survive about 125 g, but the peak force has not been measured.
 - **Spring-loaded pen:** will very likely **fail** the probe check. It also hides the contact, because a soft spring (20–60 g) compresses fully before the load cell triggers.
+- **No published Nextruder plotter uses the pen as the probe** (checked on Printables, 2026-12-10). The CORE One plotters fit a spacer during homing, and ramity warns that probing with the pen fitted can damage the printer. The pen-as-probe test is new ground: start with low-risk steps (single `G30` at slow speed, a rigid or hard-stopped pen, hand on the power switch).
 - **Fallback used by existing community mounts:** home without the pen, pause (`M0`), insert the pen at a known Z, then write. The trigger forces are fixed in the firmware.
 
 **Proposed holder for the first test** (combines both pages): a holder that can be **locked rigid** for homing and probing, with a **stiff flexure** (about 20–40 g/mm, 2–3 mm travel, with a hard end stop) for writing. Fit it to the two M3 hotend-fan screws. Run the rigid-pen probe experiment first. The holder design depends on the result.
@@ -57,7 +58,7 @@ splits on how feasible that is:
 
 ## Licensing notes
 
-- Prusa MK4/Nextruder parts on Printables: Prusa's own licence terms (not all checked). The CORE One Nextruder STEP is under Prusa's Open Community License. Check before you redistribute any derived CAD.
+- Prusa MK4/MK4S printable parts (Printables 451501/451500, STL + STEP): **GPL-2.0**. A holder remixed from them must be GPL-2.0. The CORE One full CAD (1520471) is under **OCL v1**. Community pen plotters vary: abikloro, Naigo and Shunky are CC BY; ramity is public domain; the mod M3 and MK4S magnet adapter are CC BY-NC-SA; the CORE One plotters are CC BY-NC.
 - `libbgcode` / `bgcode`: AGPL-3.0. Run it as a separate program; never link it.
 - Firmware: GPLv3, graphics CC BY-NC-SA.
 - vpype, vpype-gcode, PrusaLinkPy: MIT. gcodeplot, Gcodetools, DrawingBotV3: GPL.

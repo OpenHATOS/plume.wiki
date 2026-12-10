@@ -6,6 +6,11 @@ marked **(unverified)**. Printables, MakerWorld, MyMiniFactory, STLFinder and Je
 block automated page fetches, so details for those listings come from search-engine
 summaries of the pages. Open each listing yourself before relying on a number from it.
 
+> **Update 2026-12-10:** The Printables listings in the "Official resources" and
+> "Community designs" tables below were then read in a browser. Their licences and the
+> key instructions in the tables are now **verified**. Listings on other sites are still
+> based on search summaries.
+
 ## Summary
 
 - **There are no official MK4 parts on GitHub.** Prusa's `Original-Prusa-i3` repository
@@ -17,9 +22,13 @@ summaries of the pages. Open each listing yourself before relying on a number fr
 - **No full MK4 CAD assembly is published.** The only full Prusa printer assembly is the
   CORE One, under the new Open Community License (OCL). The CORE One also uses a Nextruder,
   so it is a useful reference model for the toolhead.
-- **Two community MK4 pen plotters exist.** Both attach to the Nextruder hotend-fan area.
-  One reuses the two fan screws (M3). The other clips over the fan with M2 screws and a
-  rubber band or a printed spring. Neither one documents using the load cell to find the pen.
+- **Several community Nextruder pen plotters exist** (MK4, MK4S, CORE One; see the table).
+  Most attach at the hotend-fan area: the two fan screws, a clip over the fan, or the fan
+  bracket. **No published design uses the pen as the load-cell probe.** Each one removes or
+  raises the pen during homing and probing (pen spacer, or fitting the pen after `G28`).
+  ramity's Nextruder Plotters page warns that probing with the pen fitted "can result in
+  damage to the adapter and printer". Using the pen as the probe is therefore new and
+  untested.
 - **The load cell is a usable pen-contact sensor.** The Prusa firmware triggers a Z-probe at
   about **125 g** (static tare) or **40 g** (continuous tare), with 80 g hysteresis
   ([`loadcell.hpp`](https://github.com/prusa3d/Prusa-Firmware-Buddy/blob/00cc7e1870e30f8b673d13220d7ab179c61e5754/src/common/loadcell.hpp)).
@@ -34,8 +43,8 @@ summaries of the pages. Open each listing yourself before relying on a number fr
 
 | Resource | Link | Contents relevant to plume | License |
 |---|---|---|---|
-| MK4/MK3.9 printable parts (official, Prusa Research) | [printables.com/model/451501](https://www.printables.com/model/451501-mk4mk39-printable-parts) | All printed parts of the MK4/MK3.9, including the Nextruder printed parts (fan shroud, fan cover/door, housings). STL, and STEP according to Prusa. | **Unverified.** The Printables page could not be fetched. The Prusa printed-parts repository for older printers is GPL-2.0. Check the license field on the page. |
-| MK4S/MK3.9S printable parts (official) | [printables.com/model/451500](https://www.printables.com/model/451500-mk4smk39s-printable-parts) | The same set for the MK4S (the MK4S has a different fan shroud and hotend-fan cooling). A forum post lists the fan case/cover and fan shroud under a Nextruder section of this model ([search summary of the forum thread](https://forum.prusa3d.com/forum/english-forum-original-prusa-i3-mk4s-hardware-firmware-and-software-help/fan-duct-file)). | **Unverified**, as above |
+| MK4/MK3.9 printable parts (official, Prusa Research) | [printables.com/model/451501](https://www.printables.com/model/451501-mk4mk39-printable-parts) | All printed parts of the MK4/MK3.9. The **Nextruder** folder (26 files) has STL and **STP (STEP)** files for: main-plate-R2, idler-lever-A/B-R2, idler-nut-R2, idler-swivel-R2, pg-case-R1/R2/R3, fan-door-R2, fan-shroud-R2, LoveBoard-cover-R2, LoveBoard-cover-right-R2, plus PG assembly adapters. Other folders: Frame, X-axis & X-carriage, Z-axis, xLCD, Y-carriage & Heatbed. | **GPL-2.0** (verified on the listing) |
+| MK4S/MK3.9S printable parts (official) | [printables.com/model/451500](https://www.printables.com/model/451500-mk4smk39s-printable-parts) | The same set for the MK4S (the MK4S has a different fan shroud and hotend-fan cooling). Recommended print settings: 0.20 mm STRUCTURAL, PETG, 15 % grid infill. | **GPL-2.0** (verified on the listing) |
 | Prusa open-source overview | [prusa3d.com open-source page](https://www.prusa3d.com/page/open-source-at-prusa-research_236812/) | Lists what is released for MK4/MK4S/CORE One. For the MK4: printable parts ✅, firmware ✅, schematics ✅, frame DXF ✅, heatbed ✅, manufacturing data and BOM ✖. | Page names only the OCL (for full CAD) |
 | Printable-parts help article | [help.prusa3d.com article 1824](https://help.prusa3d.com/article/printable-parts-for-original-prusa_1824) | Says STEP/SCAD files are on GitHub "in the branch where they were initially released". In practice this is true only up to MK3S. | Not stated |
 | Original-Prusa-i3 GitHub | [github.com/prusa3d/Original-Prusa-i3](https://github.com/prusa3d/Original-Prusa-i3) | Branches MK2, MK2S, MK2.5, MK3, MK3S, MMU2 only. **No MK4 or Nextruder.** Useful only for the MK3S frame/extrusion DXF that the MK4 shares. | GPL-2.0 |
@@ -43,7 +52,7 @@ summaries of the pages. Open each listing yourself before relying on a number fr
 | Heatbed MK52 | [github.com/prusa3d/Heatbed_MK52_magnetic](https://github.com/prusa3d/Heatbed_MK52_magnetic) | Magnetic heatbed design (shows where the bed magnets are) | See repository |
 | Firmware (Buddy) | [github.com/prusa3d/Prusa-Firmware-Buddy](https://github.com/prusa3d/Prusa-Firmware-Buddy) | Load-cell thresholds, homing and probing behaviour (see "Load cell" below) | See repository (`gh` reports NOASSERTION; upstream README states GPL-3.0, **unverified**) |
 | MK4 electronics schematics | [MK4_electronics_schematics.zip](https://www.prusa3d.com/downloads/Electronics_drawings/MK4_electronics_schematics.zip) | Nextruder board connectors (only needed if plume ever adds a servo or switch) | Not stated |
-| CORE One full CAD assembly | [printables.com/model/1520471](https://www.printables.com/model/1520471-prusa-core-one-full-cad-assembly) | STEP + Fusion assembly, including a Nextruder. Best available full-toolhead reference. The Nextruder on the MK4 and the CORE One is similar, but **not confirmed identical**. | OCL ([announcement](https://blog.prusa3d.com/core-one-cad-files-release-under-the-new-open-community-license-ocl_127290/)): modify and share mods under OCL, internal commercial use allowed, selling machines or remixes needs an agreement |
+| CORE One full CAD assembly | [printables.com/model/1520471](https://www.printables.com/model/1520471-prusa-core-one-full-cad-assembly) | STEP + Fusion assembly, including a Nextruder. Best available full-toolhead reference. The Nextruder on the MK4 and the CORE One is similar, but **not confirmed identical**. | **OCL v1** (verified on the listing; [announcement](https://blog.prusa3d.com/core-one-cad-files-release-under-the-new-open-community-license-ocl_127290/)): modify and share mods under OCL, internal commercial use allowed, selling machines or remixes needs an agreement |
 | Hotend heatsink guide (MK4/MK3.9) | [help.prusa3d.com guide 697244](https://help.prusa3d.com/guide/how-to-replace-a-hotend-heatsink-mk4-mk3-9_697244) | According to a search summary: the hotend fan is held by **2 × M3x18** and the heatsink by 3 × M3x10. An older upgrade guide ([guide 754319](https://help.prusa3d.com/ja/guide/4-upgrading-the-nextruder_754319)) says 2 × M3x20. **Measure the screws on your printer.** | — |
 | Print fan guides | [MK4/MK3.9](https://help.prusa3d.com/guide/how-to-replace-a-print-fan-mk4-mk3-9_641192), [MK4S/MK3.9S](https://help.prusa3d.com/guide/how-to-replace-a-print-fan-mk4s-mk3-9s_387647) | Print fan held by 2 × M3x6 (search summary). The MK4S fan layout is different, so a holder for MK4 may not fit MK4S. | — |
 
@@ -60,8 +69,14 @@ Community CAD that helps with the toolhead envelope:
 
 | Design | Printer | How it attaches | Compliance | Pens | Notes |
 |---|---|---|---|---|---|
-| [Pen plotter for Prusa MK4 mod M3](https://www.printables.com/model/860311-pen-plotter-for-prusa-mk4-mod-m3) | MK4 | Loosen the **two hotend-fan screws**, slide the part onto the Nextruder, tighten again. A rail is fixed to the part with M3x6, and the pen clips go on a carriage with M3x8. | A spring on the pen carriage | Diameter not stated in the summary | Start-up G-code asks you to remove the pen, homes, moves to Z = 3 mm, then you insert the pen so that it rests on the paper. Print in PLA, 0.2 mm layers. Updated May 2024. |
-| [Pen plotter attachment for Prusa MK4](https://www.printables.com/model/827264) (by abikloro; [mirror](https://3dgo.app/models/printables/827264)) | MK4 | **Clips onto the hotend fan.** No toolhead disassembly. | Rubber band or a printed spring | Clamped with 4 × M2 screws. Screw length is chosen to suit the pen diameter. | Print the clip and spring in PETG or better. Starts with `G28`. URL slug and license **unverified**. |
+| [Pen plotter for Prusa MK4 mod M3](https://www.printables.com/model/860311-pen-plotter-for-prusa-mk4-mod-m3) (Xargas, remix of 827264) | MK4 | Loosen the **two hotend-fan screws**, slide the part onto the Nextruder, tighten again. A rail is fixed to the part with M3x6, and the pen clips go on a carriage with M3x8. | A spring on the pen carriage | Fine liner used in the photos | `NewPenCalibrate.gcode`: asks you to remove the pen, homes, moves to Z = 3 mm, then you insert the pen so that it rests on the paper. Plot G-code is made in [JSCut](https://jscut.org/jscut.html) as an "engrave" operation. The engrave depth sets pen pressure (0.5 mm worked for a fine liner; 0.2 mm gave less clean lines). A header file adds `M555` (print area for mesh levelling) and the remove/insert pen pauses. PLA, 0.2 mm layers. **CC BY-NC-SA 4.0** (verified). |
+| [Pen plotter attachment for Prusa MK4](https://www.printables.com/model/827264-pen-plotter-attachment-for-prusa-mk4) (abikloro) | MK4 | **Clips onto the hotend fan.** No toolhead disassembly. Needs 3 × M3 and 4 × M2 heat-set inserts. | Rubber band or a printed spring. The carriage slides in a rail in Z. | Clamped with 4 × M2 screws; screw length chosen to suit the pen diameter. Fine-tip ballpoint recommended. | Pen tip "a couple millimeters below the nozzle". Y offset from the nozzle is about **50 mm**. G-code from [Kurvengefahr](https://kurvengefahr.org/) with a published [MK4 machine profile (gist)](https://gist.github.com/tibordp/3387accbc3cc2953e433ea99b3cd03eb). The author says to put `G28` first. That implies homing with the sprung pen fitted, but the page does not say so explicitly. [Onshape CAD](https://cad.onshape.com/documents/f6a20d1da26d52ada585dadd/w/3487466d66fbd70d56b143b1/e/e69840e50822861201722fe7) is public. Print the clip and spring in PETG. **CC BY 4.0** (verified). |
+| [Nextruder Plotters](https://www.printables.com/model/1420683-nextruder-plotters) (ramity) | MK4, MK4S (author-tested), CORE One | MK4S: fitted on the **three M3x12 screws** that hold the LoveBoard, by partly taking the Nextruder apart (manual steps 21–42). Stays on for normal printing. | A slide-in spring and a click-in cartridge | Pilot G2 refill; a Fine Point Sharpie adapter | **The pen must be loaded after the probing sequence**, or the adapter and printer can be damaged. Paper: US Letter aligned to the top-right of the bed, held with binder clips, tape or magnets. Public Onshape document. **Public domain / CC0** (verified). |
+| [Minimal Pen Plotter for Prusa MK4](https://www.printables.com/model/1900441-minimal-pen-plotter-for-prusa-mk4) (Naigo) | MK4 | One extra M4 screw and one heat-set insert | **Thin flexure, no springs** | — | Closest existing design to plume's flexure idea. PETG, no supports. **CC BY 4.0** (verified). |
+| [Prusa MK4s Pen Plotter](https://www.printables.com/model/1756201-prusa-mk4s-pen-plotter) (Shunky) | MK4S | Bolts to the **left extruder fan bracket** with 6 × M3 | Based on abikloro's design | Ballpoint Sharpie | The bracket does not fit the geometry exactly; tighten hard. PETG, supports. **CC BY 4.0** (verified). |
+| [MK4S Pen plotter – Magnetic Mount Adapter](https://www.printables.com/model/1633938-prusa-mk4s-pen-plotter-magnetic-mount-adapter) (Tom Zahradka) | MK4S | Adapter against the MK4S **metal front fan holder**, held by magnets, so MK4 plotters fit the MK4S | — | — | Shows that MK4 fan-mounted holders do not fit the MK4S directly. **CC BY-NC-SA 4.0** (verified). |
+| [Prusa MK4 Plotter 2.0](https://www.printables.com/model/596570-prusa-mk4-plotter-20) (Space3D) | MK4 | Two-point pen mount; supports needed | — | — | Unusual workflow: SVG → STL → slice one layer in PrusaSlicer with Z-offset and Z-hop. Not useful for plume. **GPL-2.0** (verified). |
+| [Core One Pen Plotter (V1.1)](https://www.printables.com/model/1451615-core-one-pen-plotter-v11) (mkronmiller) + [remix](https://www.printables.com/model/1503460-core-one-pen-plotter-remix) (johnnyruz) | CORE One | Nextruder extruder assembly; remix adds thumbscrews and rubber-band hooks | Rubber band | Remix widens the holder for Milwaukee Inkzall | A **pen spacer** lifts the pen during homing: the page says homing fails if the printer "detects the pen before the extruder nozzle". Header G-code homes, then pauses to remove the spacer. Remix: home without the pen; the head ends at Z = 2 mm; fit the pen to touch the paper. Paper held with ≥ 4 disc magnets. Inkscape + community laser tool for G-code. Both **CC BY-NC 4.0** (verified). |
 | [MK3S Pen Plotter Mod, direct attachment](https://www.printables.com/model/114163-mk3s-pen-plotter-mod-direct-attachment-easy-fittin) (+ [setup-guide remix](https://printables.com/model/116532-mk3s-pen-plotter-mod-setup-guide-remix)) | MK3S | Two bolts into the extruder | Not confirmed | — | Non-intrusive idea that carries over to the Nextruder fan screws |
 | [Prusa MK3 Pen Plotter](https://www.myminifactory.com/object/3d-print-prusa-mk3-pen-plotter-82098) | MK3 | Replaces the nozzle-fan plate | — | — | **Paper held with magnets on the bare bed (PEI sheet removed)**. Homes with `G28 W`. |
 | [Prusa Mini Plotter Addon V2](https://www.printables.com/model/77900-prusa-mini-plotter-addon-v2) and remixes ([254246](https://www.printables.com/model/254246-prusa-mini-pen-plotter), [484773](https://printables.com/model/484773-high-precission-plotter-attachment-for-prusa-mini), [1100581](https://www.printables.com/model/1100581-prusa-mini-plotter-for-e3d-revo-micro)) | MINI | Toolhead clip | Elastic bands; a remix uses **magnets to hold the pen** | — | A spacer behind the steel sheet supports the paper. G-code made in Inkscape. |
@@ -139,7 +154,8 @@ shows a magnet-plus-M3 quick-release pattern that could be reused.
        plus the pen offset. The pen must land on the sheet, and on the card if you want the
        card surface as Z = 0.
      - Model 860311 avoids the problem: home first without the pen, then insert the pen at a
-       known Z. This is the safest first approach for plume. Probe-with-pen can come later,
+       known Z. The CORE One plotters (1451615, 1503460) use a pen spacer during homing, and
+       ramity (1420683) warns that probing with the pen fitted can damage the printer. This is the safest first approach for plume. Probe-with-pen can come later,
        after tests.
   5. Do not run the stock start G-code. It contains preheat, nozzle cleaning, and mesh bed
      levelling with the nozzle at fixed points. Plume needs its own start G-code: heaters
@@ -266,8 +282,8 @@ Practical pen notes:
 1. Is the Nextruder hotend-fan screw pattern, and the nozzle-to-screw offset, identical on
    MK4, MK4S and MK3.9? Measure it in the STEP files of 451501 and 451500, and on the
    printer.
-2. What is the license on the official Printables MK4 parts? (The page could not be fetched.
-   Check its license field before redistributing a remix of the fan cover.)
+2. ~~What is the license on the official Printables MK4 parts?~~ Resolved: GPL-2.0 for both
+   451501 and 451500, so a remix of the fan cover must also be GPL-2.0.
 3. Is the whole Nextruder, including the fan cover, on the load-cell sensed side? Test with
    the load-cell value in the LCD diagnostics while pressing on a fitted holder.
 4. Can plume run `G28` or `G29` with the pen as the probe without firmware errors
