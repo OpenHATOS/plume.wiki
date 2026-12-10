@@ -75,6 +75,40 @@ published refill drawing was found. BIC gives only the pen body: about 8 mm diam
 Neither GrabCAD model says it was measured to refill precision. Use them for layout, and
 take the critical fits from your own calipers.
 
+## Rev A model (2026-12-10)
+
+A parametric CadQuery model is in the repository at
+[`hardware/nozzle-pen-adapter/`](https://github.com/OpenHATOS/plume/tree/main/hardware/nozzle-pen-adapter)
+(`nozzle_pen_adapter.py`, with STEP and STL exports). Untested.
+
+**Refill dimensions from the GrabCAD STEP model** (Stefano Gaivota, 2017). The diameter
+profiles were measured from the STEP solids:
+
+| Part (STEP name) | Dimensions |
+|---|---|
+| CARTRIDGE (ink tube) | OD 3.0, ID 1.2, 111.5 long |
+| INSERT (blue nose) | OD 6.3 × 13.0, then a shoulder ring OD 7.8 × 1.0, then a cone 7.8 → 6.3 (3.4 long) and a taper 6.3 → 5.7 (6.0 long). ID 3.0 |
+| HOUSING (tip cone) | OD 4.7 for 2.0, then a taper to 3.0. 6.8 long |
+| SOCKET (point) | OD 2.2 → 1.2, 2.4 long |
+| BALL | Ø 1.0 |
+| Shoulder ring top to ball tip | 19.7 |
+
+**Design decisions:**
+
+- The blue nose (6.3 mm) is wider than the M6 thread core (≈ 4.8 mm). So the nose sits in
+  a slotted **collet below the heater block**, and only the ink tube goes through the
+  threaded stem (bore 3.3 mm, wall 0.74 mm).
+- The shoulder ring bears on the collet bottom face. This face takes the probe and writing
+  force. The nose bore is 0.4 mm deeper than the nose, so the nose top does not bear.
+- The collet is a 10 mm hex with 3 slots and an O-ring or rubber-band groove for retention.
+- **Cut the ink tube flush with the adapter top.** The uncut tube would reach 81 mm above
+  the heater block, past the top of the nozzle channel (≈ 73 mm). About 40 mm of ink
+  remains, which is far more than a card needs.
+- The ball tip is 34.6 mm below the heater block bottom, about 30 mm lower than the nozzle
+  tip. That costs 30 mm of Z travel, which does not matter for plotting.
+- Fit check: the refill STEP parts placed in the adapter show no interference (0.06 mm³ of
+  edge contact at the shoulder).
+
 ## Adapter design sketch
 
 ```
