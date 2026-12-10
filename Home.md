@@ -19,7 +19,7 @@ Three parts make it work:
 |------|----------------|
 | [[Project Overview|Project-Overview]] | Architecture, decisions so far, roadmap, how the research pages fit together |
 | [[Print-Head Attachment|Print-Head-Attachment]] | Official MK4/Nextruder CAD, community pen mounts, holder design constraints, pens, holding cards with magnets |
-| [[Nozzle Pen Adapter|Nozzle-Pen-Adapter]] | Concept: replace the nozzle with a printed adapter holding a BIC Round Stic refill. Prusa Nozzle dimensions, Round Stic CAD models, what to measure |
+| [[Nozzle Pen Adapter|Nozzle-Pen-Adapter]] | Preferred pen mount: a BIC Round Stic refill in place of the nozzle, held by the heatsink clamp screws. Fallback printed collet, Prusa Nozzle and refill dimensions, pen-as-probe test |
 | [[Load Cell and Firmware|Load-Cell-and-Firmware]] | How the MK4 load cell homes and probes, trigger forces, G-code reference, using the pen as the probe, stock vs custom firmware |
 | [[G-code, bgcode and PrusaLink|G-code-bgcode-and-PrusaLink]] | Binary G-code format, metadata the firmware reads, MK4 start/end G-code, plotting start/end G-code, uploading over PrusaLink |
 | [[Handwriting to SVG|Handwriting-to-SVG]] | Single-line fonts, stroke capture, centerline tracing, ML handwriting synthesis, sample-collection protocol |

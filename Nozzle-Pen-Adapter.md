@@ -1,10 +1,63 @@
-# Nozzle pen adapter (concept)
+# Nozzle pen adapter
 
 **Idea (from the owner, 2026-12-10):** remove the MK4's Prusa Nozzle and screw in a
 printed "dummy nozzle" that holds a BIC Round Stic M refill. The ballpoint sits where the
 nozzle tip was, and the ink tube runs up the hotend like filament does.
 
-Status: concept only. Nothing printed or tested.
+Status: **direct mount found by fit test (2026-12-10).** The printed collet (rev A, below)
+is now the fallback. No probe or writing test yet.
+
+## Preferred: direct mount, no adapter
+
+**Owner's fit test (2026-12-10):** with the Prusa Nozzle removed, the bare refill slides
+into the nozzle's place. Its ink tube fits "almost perfectly" in the bore where the
+nozzle's heatbreak tube sits, and the **nozzle clamp screws on the heatsink** hold it.
+
+This matches the dimensions: the ink tube is 3.0 mm OD (GrabCAD STEP), and the Prusa
+Nozzle heatbreak tube is ≈ 3.0 mm OD (scaled from E3D's drawing). The bore centres the
+refill on the nozzle axis, so the pen writes at the nozzle XY position. Nothing to print.
+
+### Mounting procedure (proposed)
+
+**WARNING:** Do not heat the hotend while the refill is installed. The refill melts. Do not
+preheat from the LCD or PrusaLink, and do not send `M104` or `M109`.
+
+1. Remove the Prusa Nozzle. Follow Prusa's MK4 nozzle-change guide.
+2. Push the refill up into the bore until the **top of the blue nose touches the bottom of
+   the heater block**. The nose top then takes the probe and writing force, not the screw
+   friction on the soft ink tube.
+3. Tighten the heatsink clamp screws only enough to hold the refill. **Do not crush the
+   ink tube.** A flat tube can stop the ink flow.
+4. Check the top of the ink tube. About 83 mm of tube is above the nose (STEP model). The
+   nozzle channel ends about 73 mm above the heater block, so the tube top can reach the
+   extruder drive gears. If the gears touch or pinch the tube, cut about 15 mm off the top.
+5. Expected ball position: about **33 mm below the heater block bottom** (13.0 mm nose +
+   19.7 mm shoulder-to-ball). Measure it.
+
+### Pen-as-probe test (next)
+
+Do this with no paper on the sheet, and keep a hand near the power switch.
+
+1. `G28`: the pen must touch the bare sheet at the homing point (nozzle position about
+   X14/Y−4, see [[Load-Cell-and-Firmware]]).
+2. `G30 X125 Y105`: one probe at the bed center. Look for movement of the refill in the
+   clamp, and for a probe error on the LCD.
+3. Do step 2 three more times. Record the reported Z values. If they agree within
+   0.02 mm, the mount is rigid enough for load-cell probing.
+4. Measure the refill position against the heater block after the test. If it moved, the
+   nose did not seat, or the screws slip on the tube.
+
+### Risks of the direct mount
+
+- The clamp holds a polypropylene tube, not a steel heatbreak. Screw force can deform it,
+  and the grip can relax over time. Check the ball height at the start of each session.
+- If the nose does not seat flat against the heater block (for example, the sock or the
+  block shape is in the way), the force goes through the screw friction. Then the refill
+  can move up during probing. Use the collet below, or add a printed spacer ring between the
+  nose and the block.
+- The heater block may be less secure with the nozzle out. Check that it does not move.
+
+## Fallback: printed collet
 
 ## Why it is attractive
 
