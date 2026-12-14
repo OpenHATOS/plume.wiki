@@ -4,8 +4,11 @@
 printed "dummy nozzle" that holds a BIC Round Stic M refill. The ballpoint sits where the
 nozzle tip was, and the ink tube runs up the hotend like filament does.
 
-Status: **direct mount works: probe test passed on mk4-3 (2026-12-10).** The printed collet (rev A, below)
-is now the fallback. No probe or writing test yet.
+Status: **direct mount works as a probe; a rigid pen does not write well (2026-12-11).**
+The pen homes and probes on mk4-3. Without a mesh it did not mark the paper. With a
+pen-probed mesh it dug in and tore the paper. The next step is a compliant mount: see
+[Next: a compliant mount](#next-a-compliant-mount). The printed collet (rev A, below) is
+the fallback.
 
 ## Preferred: direct mount, no adapter
 
@@ -28,9 +31,11 @@ preheat from the LCD or PrusaLink, and do not send `M104` or `M109`.
    friction on the soft ink tube.
 3. Tighten the heatsink clamp screws only enough to hold the refill. **Do not crush the
    ink tube.** A flat tube can stop the ink flow.
-4. Check the top of the ink tube. About 83 mm of tube is above the nose (STEP model). The
-   nozzle channel ends about 73 mm above the heater block, so the tube top can reach the
-   extruder drive gears. If the gears touch or pinch the tube, cut about 15 mm off the top.
+4. Check the top of the ink tube. About 83 mm of tube is above the nose (STEP model). In the
+   CORE One CAD the tube goes through the gear cavity and stops about 1.5 mm below the
+   Ø 2.2 mm bore under the filament sensor (see [the pen inside the Nextruder](#the-pen-inside-the-nextruder-core-one-cad)).
+   The idler gear presses on it there. The owner confirmed this on mk4-3: the tube reaches
+   the bottom of the filament sensor part. Open the idler, or cut the tube.
 5. Expected ball position: about **33 mm below the heater block bottom** (13.0 mm nose +
    19.7 mm shoulder-to-ball). Measure it.
 
@@ -47,6 +52,80 @@ Safety notes from this test:
   20 mm or more before a pen job, so the pen cannot hit the sheet magnets.
 - plume G-code travels at Z 15 for every move longer than 6 mm, and keeps magnets out of
   the writing area.
+
+### Writing tests: hello world (2026-12-10/11, mk4-3)
+
+Files and generator: [`tests/hello-world`](https://github.com/OpenHATOS/plume/tree/main/tests/hello-world).
+All runs use the refill in the heatsink clamp, no heating, Hershey "cursive" text, 25 mm/s.
+
+| Run | Z reference | Pen-down rows | Result |
+|---|---|---|---|
+| v1 | `G28` only (front-left corner) | +0.05, −0.05, −0.15 | **No marks.** The paper surface is not at the homing-point height. |
+| v2 | Mesh probed with the pen over the writing area (`M555` + `G29 P1`, `G29 A`) | 0.00, −0.10, −0.20, −0.30 | Mesh probing on paper worked with the pen. **The pen dug in and tore the paper from about the −0.10 row.** |
+| v1 again | `G28` only | as v1 | Paused at 4 % (ATTENTION) before any writing, with the head partly disassembled. Cause not recorded. |
+
+What this shows:
+- The load cell and the pen together give a usable Z 0 on paper (the mesh run).
+- **A rigid pen has a working depth range smaller than 0.1 mm.** This is less than the
+  mesh interpolation error and the lift of loose paper. Real pen plotters use a light
+  spring or a weight for this reason.
+- The ball point catches and tears thin loose-leaf paper. Use card stock for tests.
+
+The first upload showed a compatibility warning at each start. Copying the PrusaSlicer
+2.9.7 MK4 Input Shaper 0.4 start checks (`M862.1 P0.4 A0 F0`, `M862.3 P "MK4"`,
+`M862.5 P2`, `M862.6 P"Input shaper"`, `M115 U8.0.0+17068`) and its end metadata
+(`printer_model = MK4IS`, `nozzle_diameter = 0.4`, `filament_type = PLA`,
+`filament used [g] = 0.00`) removed the warning. See [[G-code-bgcode-and-PrusaLink]].
+
+### Next: a compliant mount
+
+Requirements:
+- A light, nearly constant pen force while writing (start at 30–60 g).
+- A **hard stop** for probing, so the load cell feels a rigid pen. The nose top against the
+  heater block bottom is that stop: the pen floats down a little (about 1.5 mm), and the
+  paper pushes it back up to the stop only during probing.
+- Temporary and small changes to the printer.
+
+| Option | How | Notes |
+|---|---|---|
+| Weight | A printed ring with M3 nuts (about 30 g) clamped on the blue nose. Thumb screws loose so the tube slides. | Constant force at any height error. Nothing inside the head. |
+| Pen spring | The spring of a click pen over the ink tube, between the heater block and the nose. | Costs nothing, comes off in seconds. Coil-bind is a second stop. |
+| Magnets outside the head | Repelling ring magnets (about 8 × 3.2 × 3 mm): one in a clip under the heater block, one on the nose top. | Owner's idea, moved outside. No steel near, about 85 mm from the filament-sensor Hall sensor. Force rises steeply as the gap closes. |
+| Magnets in the gear cavity | One magnet on the ink tube top, one under the filament sensor. | **Does not fit** with the idler levers installed (see below). The steel motor face is 3.4 mm from the axis and pulls the magnet sideways. The Hall-effect filament sensor sits directly above. |
+
+All options need a stop that keeps the pen from falling out, for example a small collar on
+the ink tube in the gear cavity. The ink tube is a close fit in the Ø 3.0 mm heatsink bore:
+check that it slides freely with the thumb screws loose, because friction adds hysteresis.
+
+### The pen inside the Nextruder (CORE One CAD)
+
+Prusa publishes no full MK4 assembly. The
+[CORE One full CAD assembly](https://www.printables.com/model/1520471-prusa-core-one-full-cad-assembly)
+(Prusa Research, OCL v1) contains the MK4S version of the Nextruder: heatsink with the load
+cell, motor, idler levers, swivels, thumb screws, fan and thermistor. It has **no nozzle,
+heater block, gears or MK4 filament sensor**. Scripts:
+[`hardware/nextruder-cad`](https://github.com/OpenHATOS/plume/tree/main/hardware/nextruder-cad)
+(the STEP is downloaded separately, not stored in the repo).
+
+![Half section of the Nextruder with the BIC refill (blue) in the nozzle position](images/nextruder-pen-section.png)
+
+*Section rendered from the Prusa CORE One CAD (OCL v1, Prusa Research) and the GrabCAD BIC
+Round Stic model (Stefano Gaivota). The heater block is not in the model: the gap above the
+blue nose is its place.*
+
+Channel along the filament axis, measured in the model (heights above the heatsink bottom):
+
+| Height | Channel | Notes |
+|---|---|---|
+| 0.9 – 8.9 mm | Ø 4.0 | Nozzle sleeve. Thumb screws clamp the split heatsink at 3–19 and 26–42 mm. |
+| 8.9 – 48.4 mm | Ø 3.0 | The 3.0 mm ink tube fits with almost no clearance. |
+| 50.9 – 76.4 mm | gear cavity, 25 mm tall | With the gears out it is open, but the idler levers are 1.2–1.6 mm from the axis, and the motor face is 3.4–5 mm away. |
+| 76.9 – 89.4 mm | Ø 2.2 | The ink tube stops below this. |
+
+- With the nose top at the heater block bottom (estimated 8.3 mm below the heatsink, from
+  the E3D nozzle drawing), the ink tube top is 1.5 mm below the Ø 2.2 bore. This agrees with
+  the owner's test.
+- The ink tube overlaps the idler levers where the idler gear presses filament.
 
 ### Pen-as-probe test procedure
 

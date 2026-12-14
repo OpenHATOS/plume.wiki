@@ -53,7 +53,7 @@ splits on how feasible that is:
 
 | Phase | Deliverable | Done when |
 |------|-------------|-----------|
-| 0 | Pen holder v1 (CadQuery, printed). Hand-written test G-code: square, circles, text set in a stock Hershey font through vpype. Upload over PrusaLink. | A clean line on a card. The rigid-pen G28/G30 experiment is recorded. |
+| 0 | Pen holder v1 (CadQuery, printed). *Status 2026-12-11: the refill mounts directly in the nozzle position and probes with the load cell; a rigid pen tears paper, so a compliant mount is next. See [[Nozzle-Pen-Adapter]].* Hand-written test G-code: square, circles, text set in a stock Hershey font through vpype. Upload over PrusaLink. | A clean line on a card. The rigid-pen G28/G30 experiment is recorded. |
 | 1 | `plume` CLI: text → layout → SVG → G-code → upload, with a preview. Stroke-capture web app. Font format with variants. | A card written in the owner's handwriting. |
 | 2 | Realism: seeded variation, joins and ligatures, speed variation. Batch cards from a CSV of names and messages. Envelope layouts. | A batch of seasonal cards. |
 | 3 | Optional: ML style synthesis, scan import. | Experiment report. |

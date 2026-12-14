@@ -300,6 +300,11 @@ Some notes:
 
 - The PrusaSlicer MK4 Input Shaper profile uses `printer_model = MK4IS` but hard-codes
   `M862.3 P "MK4"`.
+- **Tested on mk4-3 (firmware 8.0.3, 2026-12-10):** a file with `M862.3 P "MK4IS"` gave a
+  compatibility warning at each start. The exact PrusaSlicer 2.9.7 start checks plus the end
+  metadata (`printer_model = MK4IS`, `nozzle_diameter = 0.4`, `filament_type = PLA`,
+  `filament used [g] = 0.00`) started with no warning. See
+  [`tests/hello-world/make_gcode.py`](https://github.com/OpenHATOS/plume/blob/main/tests/hello-world/make_gcode.py).
 - The MK4S profiles emit `M862.3 P "MK4S"`.
 
 **Severities.** Default `HWCheckSeverity::Warning`
